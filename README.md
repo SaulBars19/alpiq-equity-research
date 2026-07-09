@@ -1,10 +1,11 @@
-# ALPIQ Holding AG — Fundamental Analysis & Valuation
+# ALPIQ_HOLDING_AG
+## Fundamental_Analysis_&_Valuation
 
 > Institutional-style equity and credit research prepared for the **CFA Switzerland SIG Value Investment Club**.
 
 ---
 
-## Executive Summary
+## Executive_Summary
 
 Alpiq Holding AG delivered one of the most remarkable balance-sheet performances in the European utility sector during 2025.
 
@@ -16,16 +17,16 @@ Despite experiencing:
 
 the company still managed to:
 
-- increase its **net cash position** to **CHF 558M**
-- strengthen liquidity to **CHF 1.75B**
-- receive a **BBB+ credit rating upgrade**
-- propose a **CHF 230M shareholder distribution**
+- Increase its **net cash position** to **CHF 558M**
+- Strengthen liquidity to **CHF 1.75B**
+- Receive a **BBB+ credit rating upgrade**
+- Propose a **CHF 230M shareholder distribution**
 
 This report argues that 2025 was not a deterioration of the business model but rather an exceptional stress test that demonstrated the resilience of Alpiq's capital structure.
 
 ---
 
-# Investment Thesis
+# Investment_Thesis
 
 The energy transition is increasingly constrained by one scarce resource:
 
@@ -36,68 +37,106 @@ Alpiq owns exactly that.
 Its portfolio combines:
 
 - Alpine hydropower
-- pumped-storage assets
-- nuclear generation
-- flexible thermal generation
+- Pumped-storage assets
+- Nuclear generation
+- Flexible thermal generation
 - European power trading
-- origination activities
+- Origination activities
 
-creating one of the most unique flexibility platforms in Europe.
+creating one of Europe's most unique flexibility platforms.
 
 With Gösgen back online since March 2026, normalized earnings should recover materially.
 
-Using normalized EBITDA rather than 2025 trough earnings results in an estimated equity value of approximately:
+Using normalized EBITDA instead of trough 2025 earnings results in an estimated equity value of approximately
 
-> **CHF 6.5–7.5 billion**
+> **CHF 6.5–7.5 Billion**
 
-compared with a current book value of roughly CHF 5.1 billion.
-
----
-
-# Report Contents
-
-- Executive Summary
-- Historical Financial Analysis
-- Operational Review
-- EBITDA Bridge Analysis
-- Multiple Valuation
-- Discounted Cash Flow (DCF)
-- Comparable Companies Analysis
-- Risk Assessment
-- SWOT Analysis
-- Fundamental Verdict
+versus approximately **CHF 5.1 Billion** of book equity.
 
 ---
 
-# Key Highlights
+# Repository_Contents
+
+- Executive_Summary
+- Historical_Financial_Analysis
+- Operational_Review
+- EBITDA_Bridge_Analysis
+- Production_Mix
+- Multiple_Valuation
+- Discounted_Cash_Flow_(DCF)
+- Comparable_Companies_Analysis
+- Risk_Matrix
+- SWOT_Analysis
+- Fundamental_Verdict
+
+---
+
+# Interactive_Report
+
+The complete institutional-style research dashboard is available in
+
+```text
+alpiq_SIG_JSBR.html
+```
+
+The HTML report includes:
+
+- Interactive navigation
+- Financial dashboards
+- EBITDA bridge
+- Production mix visualization
+- EV/EBITDA valuation
+- DCF model
+- Comparable companies analysis
+- Risk assessment
+- SWOT analysis
+- Final investment thesis
+
+Open the report locally by simply opening
+
+```text
+alpiq_SIG_JSBR.html
+```
+
+inside any modern web browser.
+
+---
+
+# Repository_Structure
+
+```text
+ALPIQ_FUNDAMENTAL_ANALYSIS_SIG/
+│
+├── README.md
+├── alpiq_SIG_JSBR.html
+│
+├── assets/
+│   ├── images/
+│   ├── figures/
+│   └── icons/
+│
+└── LICENSE
+```
+
+---
+
+# Key_Metrics
 
 | Metric | Value |
 |---------|-------:|
 | Adjusted EBITDA 2025 | CHF 572M |
 | Net Cash | CHF 558M |
 | Liquidity | CHF 1.75B |
+| Equity Ratio | 61% |
 | Credit Rating | BBB+ |
 | Estimated Equity Value | CHF 6.5–7.5B |
 | Book Equity | ~CHF 5.1B |
 
 ---
 
-# Visual Highlights
-
-The repository includes custom institutional-style graphics illustrating:
-
-- EBITDA bridge (2024 → 2025)
-- Production mix
-- EV/EBITDA valuation scenarios
-- Historical financial evolution
-- Risk analysis
-- Capital structure
-
----
-
 # Technologies
 
-Although this is primarily a finance project, the report was built using modern web technologies.
+Although this repository focuses on fundamental equity research, the report was built using modern web technologies.
 
 - HTML5
 - CSS3
@@ -106,32 +145,39 @@ Although this is primarily a finance project, the report was built using modern 
 
 ---
 
-# Repository Structure
+# Research_Methodology
 
-```
-.
-├── index.html
-├── assets/
-│   ├── figures/
-│   ├── icons/
-│   └── images/
-├── README.md
-└── LICENSE
-```
+The valuation combines multiple approaches:
 
----
-
-# Disclaimer
-
-This research was prepared exclusively for educational purposes as part of the **CFA Switzerland SIG Value Investment Club**.
-
-The valuation models, assumptions and estimates represent the author's own work and should not be interpreted as investment advice.
-
-Always conduct your own due diligence before making investment decisions.
+- Historical financial statement analysis
+- EBITDA normalization
+- EV/EBITDA multiple valuation
+- Discounted Cash Flow (DCF)
+- Comparable Companies Analysis
+- Balance sheet quality assessment
+- Credit analysis
+- Scenario analysis
+- SWOT framework
 
 ---
 
-## Author
+# Data_Sources
+
+The analysis is primarily based on publicly available information, including:
+
+- Alpiq Annual Report 2025
+- Alpiq Annual Reports 2023–2024
+- Alpiq Interim Report H1 2025
+- Company media releases
+- ENSI publications
+- KKG operational updates
+- Public financial disclosures
+
+Financial estimates and valuation assumptions are the author's own.
+
+---
+
+# Author
 
 **José Saúl Barrientos Rivera**
 
@@ -143,6 +189,24 @@ CFA Program Candidate
 
 Switzerland
 
+GitHub:
+**https://github.com/SaulBars19**
+
+LinkedIn:
+**www.linkedin.com/in/jose-saul-barrientos-rivera**
+
 ---
 
-*"Value the business, not the ticker."*
+# Disclaimer
+
+This report was prepared exclusively for educational purposes as part of the **CFA Switzerland SIG Value Investment Club**.
+
+It does **not** constitute investment advice, an offer to buy or sell securities, or a recommendation regarding any financial instrument.
+
+All valuation models, assumptions and estimates represent the author's own work.
+
+Always conduct your own independent due diligence before making investment decisions.
+
+---
+
+> *"Value the business, not the ticker."*
