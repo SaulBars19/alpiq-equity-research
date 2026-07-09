@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALPIQ — Fundamental Analysis | CFA Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  html { background: #0a0a0f !important; color-scheme: dark; }
+  html, body { background-color: #0a0a0f !important; min-height: 100vh; }
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #22223a;
+    --accent: #fbbf24;
+    --accent2: #f59e0b;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --green: #4ade80;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --sub: #94a3b8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0f !important;
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f0f1a 0%, #111120 50%, #0d0d18 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 60px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(251,191,36,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: #fff;
+  }
+  .header h1 span { color: var(--accent); }
+  .header-sub {
+    font-size: 15px;
+    color: var(--sub);
+    margin-top: 10px;
+    font-weight: 300;
+  }
+  .verdict-banner {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(251,191,36,0.08);
+    border: 1px solid rgba(251,191,36,0.3);
+    padding: 14px 24px;
+    border-radius: 4px;
+  }
+  .verdict-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .verdict-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .verdict-divider { width: 1px; height: 36px; background: var(--border); }
+  .price-box { text-align: center; }
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px 18px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav a:hover { color: var(--text); border-color: var(--border); }
+  .nav a.active { color: var(--accent); border-color: var(--accent); }
+  .main { max-width: 1280px; margin: 0 auto; padding: 40px 60px; }
+  .section { margin-bottom: 56px; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .card-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .card-delta {
+    font-size: 12px;
+    margin-top: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .green { color: var(--green); }
+  .red { color: var(--red); }
+  .amber { color: var(--accent2); }
+  .blue { color: var(--blue); }
+  .purple { color: var(--purple); }
+  .yellow { color: var(--accent); }
+  .chart-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+  }
+  .chart-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin-bottom: 20px;
+  }
+  canvas { max-height: 280px; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(34,34,58,0.5);
+    font-size: 13px;
+  }
+  tr:last-child td { border-bottom: none; }
+  .table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .badge-buy { background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+  .badge-hold { background: rgba(245,158,11,0.15); color: var(--accent2); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-risk { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .swot-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+  }
+  .swot-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .swot-box ul { padding-left: 16px; }
+  .swot-box li { margin-bottom: 6px; font-size: 13px; color: var(--sub); }
+  .scenario-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .scenario-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+  }
+  .scenario-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .scenario-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+  }
+  .scenario-updown {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  .risk-bar { background: var(--border); border-radius: 2px; height: 6px; margin-top: 8px; }
+  .risk-fill { height: 6px; border-radius: 2px; }
+  .waterfall-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .wb-label { font-size: 12px; color: var(--sub); width: 160px; flex-shrink: 0; }
+  .wb-bar-wrap { flex: 1; background: var(--border); border-radius: 2px; height: 20px; position: relative; }
+  .wb-fill { height: 20px; border-radius: 2px; display: flex; align-items: center; padding-left: 8px; }
+  .wb-val { font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+  .insight-box {
+    background: rgba(251,191,36,0.04);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .insight-box p { font-size: 13px; color: var(--sub); line-height: 1.7; }
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 60px;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    background: var(--surface);
+  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  @media (max-width: 900px) {
+    .main { padding: 24px 20px; }
+    .header { padding: 32px 20px 24px; }
+    .nav { padding: 0 20px; }
+    .header h1 { font-size: 36px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .scenario-grid { grid-template-columns: 1fr; }
+    .swot-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .verdict-banner { flex-wrap: wrap; }
+  }
+
+  .footnote { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; margin: 12px 0 20px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<div class="header">
+  <div class="header-meta">CFA Switzerland (SIG) - Fundamental &amp; Credit Research · Unlisted (Bonds: SIX) · July 2026</div>
+  <h1>ALPIQ <span>HOLDING</span></h1>
+  <div class="header-sub">By: José Saúl Barrientos Rivera</div>
+  <div class="verdict-banner">
+    <div class="price-box">
+      <div class="verdict-label">Adj. EBITDA 2025</div>
+      <div class="verdict-value" style="color: var(--text);">CHF 572M</div>
+    </div>
+    <div class="verdict-divider"></div>
+    <div class="price-box">
+      <div class="verdict-label">Est. Equity Value*</div>
+      <div class="verdict-value">CHF 6.5–7.5B</div>
+    </div>
+    <div class="verdict-divider"></div>
+    <div class="price-box">
+      <div class="verdict-label">Fundamental View</div>
+      <div class="verdict-value">RESILIENT</div>
+    </div>
+    <div class="verdict-divider"></div>
+    <div class="price-box">
+      <div class="verdict-label">Credit Rating</div>
+      <div class="verdict-value">BBB+</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <a href="#summary" class="active">Summary</a>
+  <a href="#financials">Financials</a>
+  <a href="#operations">Operations</a>
+  <a href="#multiples">Multiples</a>
+  <a href="#dcf">DCF</a>
+  <a href="#comps">Comps</a>
+  <a href="#risks">Risks</a>
+  <a href="#swot">SWOT</a>
+  <a href="#verdict">Verdict</a>
+</div>
+
+<div class="main">
+
+  <!-- ===== 1. EXECUTIVE SUMMARY ===== -->
+  <div class="section" id="summary">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Executive Summary</span>
+    </div>
+
+    <div class="grid-4" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-title">Adjusted EBITDA 2025</div>
+        <div class="card-value" style="font-size:22px;">CHF 572M</div>
+        <div class="card-delta"><span class="red">−41% YoY</span> · <span class="green">above pre-2023 norm</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Net Cash Position</div>
+        <div class="card-value" style="font-size:22px;">CHF 558M</div>
+        <div class="card-delta green">+CHF 130M in a crisis year</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Liquidity</div>
+        <div class="card-value" style="font-size:22px;">CHF 1.75B</div>
+        <div class="card-delta green">+CHF 71M YoY</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Equity Ratio</div>
+        <div class="card-value" style="font-size:22px;">61%</div>
+        <div class="card-delta green">Fortress balance sheet</div>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-title">Credit Rating</div>
+        <div class="card-value" style="font-size:22px;">BBB+</div>
+        <div class="card-delta green">Upgraded one notch in 2025</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Operating Cash Flow</div>
+        <div class="card-value" style="font-size:22px;">CHF 490M</div>
+        <div class="card-delta" style="color:var(--sub);">Non-op. IFRS effects: zero cash impact</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Production 2025</div>
+        <div class="card-value" style="font-size:22px;">14.9 TWh</div>
+        <div class="card-delta amber">Hydro 47% · Nuclear 31% · Thermal 20%</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Proposed Dividend 2026</div>
+        <div class="card-value" style="font-size:22px;">CHF 230M</div>
+        <div class="card-delta green">vs. CHF 162M paid in 2025</div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <p><strong style="color:var(--text);">Fundamental Thesis:</strong> Alpiq is Switzerland's flexibility champion — an unlisted, privately held utility whose entire strategy is built on the one asset the energy transition cannot function without: dispatchable power. 2025 was an involuntary stress test, and the balance sheet passed it. Three simultaneous shocks — the unplanned 10-month Gösgen (KKG) outage (−CHF 149M), the weakest hydro inflows after a record 2024 (−CHF 86M), and the first negative merchant trading year since inception (−CHF 35M adj. EBITDA) — cut adjusted EBITDA by 41% to CHF 572M. Yet net cash <em>rose</em> CHF 130M to CHF 558M, liquidity grew to CHF 1.75B, the rating was upgraded to BBB+, a 10-year bond was placed on favourable terms, and the Board now proposes a CHF 230M distribution. KKG has been back on the grid since 23 March 2026, making 2026 a normalization year. The investment lesson for a value analyst: this is what an anti-fragile capital structure looks like — the worst operational year since the turnaround produced a <em>stronger</em> credit.</p>
+    </div>
+  </div>
+
+  <!-- ===== 2. FINANCIALS ===== -->
+  <div class="section" id="financials">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Historical Financial Analysis</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="chart-wrap">
+        <div class="chart-title">Adjusted EBITDA (CHF M) — FY2022 → FY2026E: Normalization After the Shock</div>
+        <canvas id="ebitdaChart"></canvas>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">2024 → 2025 Adj. EBITDA Bridge (CHF M) — Anatomy of a Stress Test</div>
+        <canvas id="bridgeChart"></canvas>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="chart-wrap">
+        <div class="chart-title">Adj. EBITDA by Value Chain (CHF M) — Assets Carry, Trading Breaks</div>
+        <canvas id="segmentChart"></canvas>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">Own Production 2025 (GWh) — A Low-Carbon, Flexible Mix</div>
+        <canvas id="mixChart"></canvas>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric (CHF M, adj. unless noted)</th>
+            <th>2023</th>
+            <th>2024</th>
+            <th>2025</th>
+            <th>2026E</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--sub);">Adjusted Net Revenue</td>
+            <td>8,396</td><td>6,366</td><td>~6,500*</td>
+            <td class="amber">~6,500</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">Adjusted EBITDA</td>
+            <td class="green">1,184</td><td class="green">962</td><td>572</td>
+            <td class="amber">~800–900</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">— Assets</td>
+            <td class="mono">1,040</td><td class="mono">972</td><td class="mono">~662</td>
+            <td class="amber mono">KKG back + hydro mean-reversion</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">— Trading</td>
+            <td class="mono">54</td><td class="mono">30</td><td class="mono red">−35</td>
+            <td class="amber mono">Recovery targeted</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">— Origination</td>
+            <td class="mono">169</td><td class="mono">87</td><td class="mono">41</td>
+            <td class="amber mono">Solid, expanding</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">IFRS EBITDA</td>
+            <td>1,806</td><td>1,387</td><td>433</td>
+            <td class="amber">STENFO/FV noise</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">IFRS Net Income</td>
+            <td class="green">1,336</td><td>943</td><td>197</td>
+            <td class="amber">—</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">Operating Cash Flow</td>
+            <td class="mono">—</td><td class="mono green">record</td><td class="mono">490</td>
+            <td class="amber mono">—</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">Net Cash</td>
+            <td class="mono">positive</td><td class="mono">428</td><td class="mono green">558</td>
+            <td class="amber mono">—</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">Equity Ratio</td>
+            <td class="mono">45.9%</td><td class="mono">58.3%</td><td class="mono green">61%</td>
+            <td class="amber mono">—</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">Own Production (GWh)</td>
+            <td class="mono">16,840</td><td class="mono">17,281</td><td class="mono">14,860</td>
+            <td class="amber mono">~17,000</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sub);">Dividend Distributed</td>
+            <td class="mono">—</td><td class="mono">—</td><td class="mono">162</td>
+            <td class="amber mono">230 (proposed)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footnote">
+      * 2025 adjusted net revenue and 2026E figures are the author's own estimates (H1 2025 adj. net revenue was CHF 3,157M, +9.5% YoY). 2023 segment split approximated from company disclosures. Net cash 2024 derived from the reported net cash/EBITDA ratio of −0.4×. IFRS results include two non-cash, non-operating effects (energy-derivative fair-value timing and STENFO nuclear-fund performance) that reduced 2025 IFRS EBITDA by CHF 139M but have zero impact on operating cash flow.
+    </div>
+
+    <div class="insight-box">
+      <p><strong style="color:var(--text);">Reading the 2025 numbers correctly:</strong> The −41% EBITDA decline is a story of availability, not of business-model erosion. Decompose the CHF −390M bridge: −149M from the KKG outage (a regulatory-driven shutdown of a plant in very good condition, now resolved), −86M from hydrology mean-reverting after a record 2024, −59M from <em>planned</em> overhauls in Italy and Spain, −65M from Trading and −46M from Origination normalizing after exceptional 2023–24 volatility. None of these five drivers is structural. Meanwhile the two IFRS drags (fair-value timing and STENFO) are accounting noise that reverses over the life of the underlying contracts. The cash reality: CHF 490M of operating cash flow and a growing net cash position in the group's worst operating year since the energy-crisis turnaround.</p>
+    </div>
+  </div>
+
+  <!-- ===== 3. OPERATIONS ===== -->
+  <div class="section" id="operations">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Operational Drivers &amp; Strategic Programs</span>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-title">Gösgen (KKG) Restart</div>
+        <div class="card-value" style="font-size:22px;">23 Mar 2026</div>
+        <div class="card-delta green">Back on grid after 10 months · Alpiq holds 40%</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Swiss Hydro Backbone</div>
+        <div class="card-value" style="font-size:22px;">7.0 TWh</div>
+        <div class="card-delta" style="color:var(--sub);">Grande Dixence · Gougra · Nant de Drance pumped storage</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Flexibility Pipeline (BESS)</div>
+        <div class="card-value" style="font-size:22px;">4 markets</div>
+        <div class="card-delta green">Finland 30 MW · France 100 MW · Germany 103.5 MW tolling · Hungary hybrid</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-title">Bond Market Access</div>
+        <div class="card-value" style="font-size:22px;">CHF 150M</div>
+        <div class="card-delta green">10-year bond placed Jul 2025 at favourable rates · CHF 200M repaid May 2025</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Origination Innovation</div>
+        <div class="card-value" style="font-size:22px;">PPAs + BESS tolling</div>
+        <div class="card-delta" style="color:var(--sub);">Etex renewable PPA (FR) · real-time intraday one-click platform</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Hydro Modernisation</div>
+        <div class="card-value" style="font-size:22px;">Mottec 69→87 MW</div>
+        <div class="card-delta" style="color:var(--sub);">Bieudron full overhaul completes 2026 · Vissoie by 2027</div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <p><strong style="color:var(--text);">The flexibility story:</strong> Alpiq's three value chains — Assets, Trading, Origination — are one integrated machine for monetizing volatility. The asset base (Swiss storage hydro incl. Nant de Drance pumped storage, 40% of KKG nuclear, flexible gas in Italy/Spain/Hungary) generates optionality; Trading prices and hedges it across European markets; Origination packages it for industrial clients as PPAs, BESS tolling agreements and intraday market access. As wind and solar penetration deepens across Europe, the scarcity value of dispatchable capacity rises structurally — Alpiq is long exactly what the grid is running out of. The 2025 result masks this: even with its nuclear cornerstone offline for half a year and weak water, the machine still produced ~CHF 570M of adjusted EBITDA and half a billion francs of operating cash flow.</p>
+    </div>
+  </div>
+
+  <!-- ===== 4. MULTIPLES ===== -->
+  <div class="section" id="multiples">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Multiple-Based Valuation Analysis</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="chart-wrap">
+        <div class="chart-title">Adj. EBITDA Volatility (CHF M) — Why a Mid-Cycle Base Matters</div>
+        <canvas id="volChart"></canvas>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">Implied Equity Value (CHF B) at EV/EBITDA on Normalized ~CHF 850M</div>
+        <canvas id="impliedChart"></canvas>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Normalized EBITDA (CHF M)</th>
+            <th>EV/EBITDA</th>
+            <th>Implied EV (CHF B)</th>
+            <th>+ Net Cash (CHF B)</th>
+            <th>Implied Equity Value</th>
+            <th>vs. Book (~5.1B)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="red">Stress (2025 repeat)</td>
+            <td>600</td><td class="mono">6.0×</td><td>3.6</td><td>0.56</td>
+            <td class="mono red">CHF 4.2B</td><td class="mono red">−18%</td>
+          </tr>
+          <tr>
+            <td class="yellow">Mid-cycle base</td>
+            <td>850</td><td class="mono">7.0×</td><td>6.0</td><td>0.56</td>
+            <td class="mono yellow">CHF 6.5B</td><td class="mono yellow">+27%</td>
+          </tr>
+          <tr>
+            <td>Flexibility premium</td>
+            <td>850</td><td class="mono">8.0×</td><td>6.8</td><td>0.56</td>
+            <td class="mono">CHF 7.4B</td><td class="mono">+45%</td>
+          </tr>
+          <tr>
+            <td class="green">Structural re-rating</td>
+            <td>950</td><td class="mono">8.5×</td><td>8.1</td><td>0.56</td>
+            <td class="mono green">CHF 8.6B</td><td class="mono green">+69%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footnote">
+      All figures are the author's own estimates for educational purposes. Since Alpiq was delisted from SIX in December 2019, no market price exists; multiples are indicative ranges typical for European integrated/flexible generators (see Comps). Book equity ≈ CHF 5.1B per H1 2025 disclosure. Normalized EBITDA anchors on the FY2019–FY2025 through-cycle experience with KKG at full availability.
+    </div>
+
+    <div class="insight-box">
+      <p><strong style="color:var(--text);">The valuation without a ticker:</strong> With no share price, the discipline shifts to asking what a rational buyer would pay for the enterprise. On a normalized ~CHF 850M EBITDA — KKG restored, average hydrology, Trading merely break-even — a conservative 7× utility multiple plus the net cash pile implies roughly CHF 6.5B of equity value against ~CHF 5.1B of book. The unusual feature is the sign of the net debt adjustment: most European utilities carry 2–4× net leverage, so their equity value sits <em>below</em> EV; Alpiq's net cash means equity holders capture the full enterprise plus half a billion. That is also why the rating agencies moved to BBB+ in the group's worst operating year.</p>
+    </div>
+  </div>
+
+  <!-- ===== 5. DCF ===== -->
+  <div class="section" id="dcf">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">DCF Model — Intrinsic Valuation</span>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-title">Normalized FCF Base</div>
+        <div class="card-value" style="font-size:22px;">~CHF 400M</div>
+        <div class="card-delta" style="color:var(--sub);">2025 OCF 490M less growth capex (BESS, hydro overhauls)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">WACC Assumption</div>
+        <div class="card-value" style="font-size:22px;">7.0–8.0%</div>
+        <div class="card-delta" style="color:var(--sub);">Merchant price risk premium despite net cash</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Terminal Growth</div>
+        <div class="card-value" style="font-size:22px;">1.0–1.5%</div>
+        <div class="card-delta" style="color:var(--sub);">Flexibility scarcity vs. finite asset lives (KKG 60y plan)</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Assumption Set</th>
+            <th>Normalized FCF (CHF M)</th>
+            <th>FCF Growth Y1–5</th>
+            <th>WACC</th>
+            <th>Terminal g</th>
+            <th>Equity Value (CHF B)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="red">Conservative</td>
+            <td>350</td><td class="mono">0%</td><td class="mono">8.0%</td><td class="mono">1.0%</td>
+            <td class="mono red">~5.6</td>
+          </tr>
+          <tr>
+            <td class="yellow">Base</td>
+            <td>400</td><td class="mono">+2%</td><td class="mono">7.5%</td><td class="mono">1.5%</td>
+            <td class="mono yellow">~7.2</td>
+          </tr>
+          <tr>
+            <td class="green">Optimistic (flexibility scarcity)</td>
+            <td>450</td><td class="mono">+4%</td><td class="mono">7.0%</td><td class="mono">1.5%</td>
+            <td class="mono green">~9.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-box">
+      <p><strong style="color:var(--text);">Honest DCF conclusion:</strong> All three scenarios include the CHF 558M net cash. The corridor (≈5.6–9.0B) is deliberately wide because merchant utilities deserve wide corridors: the same asset base produced CHF 1,184M of EBITDA in 2023 and CHF 572M in 2025. The base case of ~CHF 7.2B triangulates well with the multiples approach (~6.5B) and sits ~40% above book equity — plausible for a company earning through-cycle returns on irreplaceable Swiss hydro concessions and holding net cash. The honest caveats: hydro concession reversion (Heimfall) and nuclear decommissioning obligations sit in the terminal value's blind spot, and the discount a minority buyer would demand for an unlisted, three-shareholder governance structure is real and unquantified here.</p>
+    </div>
+  </div>
+
+  <!-- ===== 6. COMPS ===== -->
+  <div class="section" id="comps">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Comparable Companies Analysis (Comps)</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Focus</th>
+            <th>Listing</th>
+            <th>Indicative EV/EBITDA*</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Alpiq</strong></td>
+            <td>Swiss flexible generation + European trading &amp; origination</td>
+            <td class="mono">Unlisted (bonds on SIX)</td>
+            <td class="mono">~7× (assumed)</td>
+            <td>Net cash · BBB+</td>
+          </tr>
+          <tr>
+            <td>Axpo</td>
+            <td>Largest Swiss producer; closest operational twin (also 25% KKG)</td>
+            <td class="mono">Unlisted (cantonal owners)</td>
+            <td class="mono">n/a</td>
+            <td>Same KKG exposure</td>
+          </tr>
+          <tr>
+            <td>BKW (SIX: BKW)</td>
+            <td>Integrated Swiss utility: generation + grid + services</td>
+            <td class="mono">Listed</td>
+            <td class="mono">~8–9×</td>
+            <td>Regulated-grid premium</td>
+          </tr>
+          <tr>
+            <td>Verbund (VIE: VER)</td>
+            <td>Austrian hydro pure play — the flexibility benchmark</td>
+            <td class="mono">Listed</td>
+            <td class="mono">~9–10×</td>
+            <td>Hydro scarcity premium</td>
+          </tr>
+          <tr>
+            <td>Fortum (HEL: FORTUM)</td>
+            <td>Nordic hydro + nuclear generator</td>
+            <td class="mono">Listed</td>
+            <td class="mono">~6–7×</td>
+            <td>Merchant discount</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footnote">
+      * Indicative through-cycle ranges based on the author's assessment as of July 2026, for educational comparison only — verify current multiples before any use. Axpo, like Alpiq, is unlisted.
+    </div>
+
+    <div class="insight-box">
+      <p><strong style="color:var(--text);">Where Alpiq sits in the peer set — and why it matters:</strong> Alpiq's fair multiple should land between Fortum's merchant discount and Verbund's hydro premium. Versus BKW, Alpiq lacks the regulated grid that smooths BKW's earnings — but carries net cash instead of leverage. Versus Verbund, Alpiq's hydro is comparable in quality (storage-heavy, Alpine, pumped storage via Nant de Drance) but is diluted by merchant trading volatility and the nuclear participations. The most instructive comp is unlisted Axpo: both carry 2025 KKG scars, both are flexibility plays, and both illustrate the same Swiss anomaly — some of Europe's best energy-transition infrastructure sits outside public markets entirely, reachable only through their bonds.</p>
+    </div>
+  </div>
+
+  <!-- ===== 7. RISKS ===== -->
+  <div class="section" id="risks">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Risk Matrix</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-title">Merchant Price Exposure <span class="badge badge-risk" style="margin-left:8px;">Structural</span></div>
+        <p style="font-size:13px; color:var(--sub); margin-top:8px;">Adjusted EBITDA swung from CHF 473M (2022) to 1,184M (2023) to 572M (2025). As high-priced hedges from the crisis years roll off, realized prices converge to lower forward curves. This is the defining risk of an unregulated generator.</p>
+        <div class="risk-bar"><div class="risk-fill" style="width:80%; background:var(--red);"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Nuclear Regulatory (KKG) <span class="badge badge-risk" style="margin-left:8px;">Demonstrated</span></div>
+        <p style="font-size:13px; color:var(--sub); margin-top:8px;">2025 proved this risk is real: a single ENSI requirement idled 40% of a plant supplying ~13% of Swiss electricity for 10 months, costing Alpiq ~CHF 200M across 2025–26. Long-term operation beyond 60 years requires further investment against political uncertainty.</p>
+        <div class="risk-bar"><div class="risk-fill" style="width:70%; background:var(--red);"></div></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-title">Hydrology Variability <span class="badge badge-hold" style="margin-left:8px;">Medium</span></div>
+        <p style="font-size:13px; color:var(--sub); margin-top:8px;">Water inflows cost CHF 86M of EBITDA in 2025 versus record 2024. Roughly half of own production is hydro; inflows, snowpack and the Wasserzins (water fee) regime drive annual swings. Mitigant: storage hydro monetizes <em>when</em> to produce, not just how much.</p>
+        <div class="risk-bar"><div class="risk-fill" style="width:55%; background:var(--accent2);"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Trading Losses <span class="badge badge-hold" style="margin-left:8px;">Medium</span></div>
+        <p style="font-size:13px; color:var(--sub); margin-top:8px;">2025 was the first negative merchant trading year since inception (−CHF 35M), driven by weak gas, power and emissions results amid geopolitical turbulence. Mitigant: trading remains small relative to Assets and provides market intelligence and liquidity management for the whole value chain.</p>
+        <div class="risk-bar"><div class="risk-fill" style="width:50%; background:var(--accent2);"></div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">EU–CH Market Access <span class="badge badge-hold" style="margin-left:8px;">Medium / Improving</span></div>
+        <p style="font-size:13px; color:var(--sub); margin-top:8px;">Alpiq's cross-border optimization depends on European market integration — management itself calls regulated EU market access "essential for security of supply." The electricity agreement within the Bilaterals III package is the key political variable; ratification remains pending on both sides.</p>
+        <div class="risk-bar"><div class="risk-fill" style="width:45%; background:var(--accent2);"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">IFRS Optics (STENFO / Fair Value) <span class="badge badge-hold" style="margin-left:8px;">Low — Cosmetic</span></div>
+        <p style="font-size:13px; color:var(--sub); margin-top:8px;">Nuclear decommissioning fund performance and derivative fair-value timing swung IFRS EBITDA by −CHF 139M in 2025 and +CHF 300M in H1 2024. Zero cash impact, but headline IFRS figures routinely mislead casual readers — a lesson in reading pro-forma statements.</p>
+        <div class="risk-bar"><div class="risk-fill" style="width:30%; background:var(--green);"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 8. SWOT ===== -->
+  <div class="section" id="swot">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-title">SWOT Analysis</span>
+    </div>
+
+    <div class="swot-grid">
+      <div class="swot-box">
+        <div class="swot-label green">Strengths</div>
+        <ul>
+          <li>Irreplaceable Swiss storage-hydro portfolio (Grande Dixence, Nant de Drance pumped storage) — the scarcest asset class of the energy transition</li>
+          <li>Fortress balance sheet: net cash CHF 558M, equity ratio 61%, liquidity CHF 1.75B, BBB+ upgraded in a crisis year</li>
+          <li>Integrated value chain — Assets, Trading, Origination monetize the same flexibility three ways</li>
+          <li>Low-carbon production mix: ~78% hydro + nuclear of 14.9 TWh in 2025</li>
+          <li>Proven crisis management: KKG restart delivered, cash flow positive throughout</li>
+        </ul>
+      </div>
+      <div class="swot-box">
+        <div class="swot-label red">Weaknesses</div>
+        <ul>
+          <li>Pure merchant exposure — no regulated grid income to dampen price cycles (unlike BKW)</li>
+          <li>Earnings volatility: EBITDA halved in two years on availability and hydrology alone</li>
+          <li>Concentrated single-asset risk: 40% of KKG is a large bet on one reactor</li>
+          <li>Unlisted, three-shareholder structure limits capital-markets flexibility and transparency incentives</li>
+        </ul>
+      </div>
+      <div class="swot-box">
+        <div class="swot-label blue">Opportunities</div>
+        <ul>
+          <li>Structural scarcity of dispatchable power as European wind/solar penetration rises</li>
+          <li>BESS expansion across four markets (FI, FR, DE tolling, HU hybrid) — new flexibility revenue with low commodity risk</li>
+          <li>EU–CH electricity agreement would restore full market coupling — direct upside for cross-border optimization</li>
+          <li>Origination platform growth: PPAs, BESS tolling, one-click intraday access for industrials</li>
+          <li>Hydro repowering (Mottec +26% capacity, Bieudron, Vissoie) raises output from existing concessions</li>
+          <li>Potential nuclear policy shift in Switzerland (new-build ban review, decision expected 2026)</li>
+        </ul>
+      </div>
+      <div class="swot-box">
+        <div class="swot-label amber">Threats</div>
+        <ul>
+          <li>Sustained low power prices as hedges from the crisis years roll off</li>
+          <li>Further regulatory interventions on nuclear (ENSI requirements, LTO conditions)</li>
+          <li>Hydro concession reversion (Heimfall) negotiations and rising Wasserzins</li>
+          <li>Failure to ratify the EU–CH electricity agreement, cementing structural market-access friction</li>
+          <li>Climate-driven hydrology shifts altering Alpine inflow patterns long-term</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 9. VERDICT ===== -->
+  <div class="section" id="verdict">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <span class="section-title">Fundamental Verdict &amp; Catalysts</span>
+    </div>
+
+    <div class="scenario-grid" style="margin-bottom: 24px;">
+      <div class="scenario-card">
+        <div class="scenario-name red">Bear Case — 25%</div>
+        <div class="scenario-price red">~CHF 650M</div>
+        <div class="scenario-updown red">2026E adj. EBITDA</div>
+        <p style="font-size:12px; color:var(--sub); margin-top:10px;">Power prices grind lower as legacy hedges expire; below-average hydrology repeats; Trading fails to recover; equity value gravitates toward book (~CHF 5B).</p>
+      </div>
+      <div class="scenario-card" style="border-color: rgba(251,191,36,0.4);">
+        <div class="scenario-name yellow">Base Case — 50%</div>
+        <div class="scenario-price yellow">~CHF 850M</div>
+        <div class="scenario-updown yellow">2026E adj. EBITDA</div>
+        <p style="font-size:12px; color:var(--sub); margin-top:10px;">KKG contributes fully from Q2; average hydrology; Trading break-even to modestly positive; Origination expands; implied equity value ~CHF 6.5–7.5B.</p>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-name green">Bull Case — 25%</div>
+        <div class="scenario-price green">~CHF 1,000M+</div>
+        <div class="scenario-updown green">2026E adj. EBITDA</div>
+        <p style="font-size:12px; color:var(--sub); margin-top:10px;">Volatility returns to European power markets; strong hydrology; EU–CH agreement momentum; BESS/Origination scale — equity value toward CHF 9B.</p>
+      </div>
+    </div>
+
+    <div style="margin-bottom:24px;">
+      <div class="chart-title" style="margin-bottom:14px;">Probability-Weighted 2026E Adj. EBITDA: ~CHF 838M (+46% vs. 2025)</div>
+      <div class="waterfall-bar">
+        <div class="wb-label">Bear (25% × 650)</div>
+        <div class="wb-bar-wrap"><div class="wb-fill" style="width:65%; background:rgba(248,113,113,0.5);"><span class="wb-val">CHF 163M</span></div></div>
+      </div>
+      <div class="waterfall-bar">
+        <div class="wb-label">Base (50% × 850)</div>
+        <div class="wb-bar-wrap"><div class="wb-fill" style="width:85%; background:rgba(251,191,36,0.5);"><span class="wb-val">CHF 425M</span></div></div>
+      </div>
+      <div class="waterfall-bar">
+        <div class="wb-label">Bull (25% × 1,000)</div>
+        <div class="wb-bar-wrap"><div class="wb-fill" style="width:100%; background:rgba(74,222,128,0.5);"><span class="wb-val">CHF 250M</span></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: rgba(251,191,36,0.35);">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Final Assessment — CFA Switzerland (SIG)</div>
+      <div style="font-family:'Playfair Display',serif; font-size:26px; font-weight:700; color:var(--accent); margin-bottom:12px;">RESILIENT — Quality Flexibility Infrastructure · Credit View: Solid BBB+</div>
+      <p style="font-size:13.5px; color:var(--sub); line-height:1.8;">
+        Alpiq cannot be bought on an exchange — it was delisted in 2019 and is held in equal thirds by EOS Holding, Schweizer Kraftwerksbeteiligungs-AG and the Swiss minority-shareholder consortium around Primeo Energie — which makes it the perfect subject for a pure fundamental exercise: value the business, not the ticker. The verdict from 2025 is unambiguous. A triple shock (nuclear outage, weak water, first-ever trading loss) that erased 41% of EBITDA could not dent the credit: net cash grew, liquidity grew, the rating improved, and the owners will receive a larger distribution. With KKG back on the grid since March 2026, normalized earning power of ~CHF 850M EBITDA implies an equity value of roughly CHF 6.5–7.5B — comfortably above book — anchored by assets (Alpine storage hydro, pumped storage, flexible thermal) whose scarcity value rises with every solar panel installed in Europe. For public-market investors, the only accessible instruments are Alpiq's SIX-listed bonds, where the BBB+ profile and net cash position speak for themselves.
+      </p>
+      <div style="margin-top:16px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--sub);">
+        <strong style="color:var(--text);">Catalysts to watch:</strong> H1 2026 results (Aug 2026) — first read on KKG-restored earnings · EU–CH electricity agreement ratification path (Bilaterals III) · Swiss nuclear new-build ban decision (expected 2026) · European forward power curves as legacy hedges roll off · BESS commissioning milestones (France 100 MW, Germany Schuby tolling) · Hydrology / snowpack data · AGM 2026 decision on the CHF 230M distribution.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Analysis prepared by: José Saúl Barrientos Rivera for informational purposes only for the SIG Value Investment Club of CFA Switzerland · Does not constitute investment advice · Data: Alpiq Annual Report 2025 &amp; Media Releases (Mar 2026), Interim Report H1 2025, Annual Reports 2023–2024, KKG/ENSI communications · Alpiq is unlisted; all valuation figures and estimates marked (E) or (~) are the author's own · July 2026
+</div>
+
+<script>
+Chart.defaults.color = '#64748b';
+Chart.defaults.borderColor = '#22223a';
+Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.font.size = 10;
+
+// Adjusted EBITDA history
+new Chart(document.getElementById('ebitdaChart'), {
+  type: 'bar',
+  data: {
+    labels: ['FY22','FY23','FY24','FY25','FY26E'],
+    datasets: [{
+      label: 'Adj. EBITDA (CHF M)',
+      data: [473, 1184, 962, 572, 850],
+      backgroundColor: ['rgba(251,191,36,0.7)','rgba(251,191,36,0.7)','rgba(251,191,36,0.7)','rgba(248,113,113,0.55)','rgba(245,158,11,0.35)'],
+      borderColor: 'rgba(251,191,36,1)',
+      borderWidth: 1,
+      borderRadius: 2,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: '#1a1a2e' }, ticks: { callback: v => v + 'M' }, min: 0, max: 1300 },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 2024 -> 2025 bridge
+new Chart(document.getElementById('bridgeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2024','KKG outage','Hydro inflows','Overhauls IT/ES','Trading','Origination','Other','2025'],
+    datasets: [{
+      label: 'CHF M',
+      data: [962, -149, -86, -59, -65, -46, 15, 572],
+      backgroundColor: [
+        'rgba(251,191,36,0.7)',
+        'rgba(248,113,113,0.6)','rgba(248,113,113,0.6)','rgba(248,113,113,0.6)','rgba(248,113,113,0.6)','rgba(248,113,113,0.6)',
+        'rgba(74,222,128,0.6)',
+        'rgba(251,191,36,0.7)'
+      ],
+      borderColor: 'rgba(251,191,36,0.9)',
+      borderWidth: 1,
+      borderRadius: 2,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: '#1a1a2e' }, ticks: { callback: v => v + 'M' } },
+      x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45 } }
+    }
+  }
+});
+
+// Segment EBITDA
+new Chart(document.getElementById('segmentChart'), {
+  type: 'bar',
+  data: {
+    labels: ['FY23','FY24','FY25'],
+    datasets: [
+      {
+        label: 'Assets',
+        data: [1040, 972, 662],
+        backgroundColor: 'rgba(96,165,250,0.6)',
+        borderColor: 'rgba(96,165,250,1)',
+        borderWidth: 1, borderRadius: 2,
+      },
+      {
+        label: 'Trading',
+        data: [54, 30, -35],
+        backgroundColor: 'rgba(167,139,250,0.6)',
+        borderColor: 'rgba(167,139,250,1)',
+        borderWidth: 1, borderRadius: 2,
+      },
+      {
+        label: 'Origination',
+        data: [169, 87, 41],
+        backgroundColor: 'rgba(74,222,128,0.6)',
+        borderColor: 'rgba(74,222,128,1)',
+        borderWidth: 1, borderRadius: 2,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
+    scales: {
+      y: { grid: { color: '#1a1a2e' }, ticks: { callback: v => v + 'M' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Production mix
+new Chart(document.getElementById('mixChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Hydropower 7,001','Nuclear 4,546','Conventional thermal 2,990','Wind & PV 323'],
+    datasets: [{
+      data: [7001, 4546, 2990, 323],
+      backgroundColor: ['rgba(96,165,250,0.7)','rgba(251,191,36,0.7)','rgba(248,113,113,0.55)','rgba(74,222,128,0.7)'],
+      borderColor: '#16161f',
+      borderWidth: 2,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 9 } } } },
+    cutout: '55%',
+  }
+});
+
+// EBITDA volatility (same data, line, for valuation section)
+new Chart(document.getElementById('volChart'), {
+  type: 'line',
+  data: {
+    labels: ['FY22','FY23','FY24','FY25','FY26E'],
+    datasets: [
+      {
+        label: 'Adj. EBITDA',
+        data: [473, 1184, 962, 572, 850],
+        borderColor: 'rgba(251,191,36,1)',
+        backgroundColor: 'rgba(251,191,36,0.12)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 4,
+        pointBackgroundColor: 'rgba(251,191,36,1)',
+      },
+      {
+        label: 'Normalized ~850',
+        data: [850, 850, 850, 850, 850],
+        borderColor: 'rgba(96,165,250,0.8)',
+        borderDash: [6,4],
+        pointRadius: 0,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
+    scales: {
+      y: { grid: { color: '#1a1a2e' }, ticks: { callback: v => v + 'M' }, min: 0, max: 1300 },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Implied equity value
+new Chart(document.getElementById('impliedChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Stress 6.0×','Mid-cycle 7.0×','Flex premium 8.0×','Re-rating 8.5×','Book equity'],
+    datasets: [{
+      label: 'Implied Equity Value (CHF B)',
+      data: [4.2, 6.5, 7.4, 8.6, 5.1],
+      backgroundColor: ['rgba(248,113,113,0.55)','rgba(251,191,36,0.7)','rgba(96,165,250,0.6)','rgba(74,222,128,0.6)','rgba(100,116,139,0.5)'],
+      borderColor: 'rgba(251,191,36,0.9)',
+      borderWidth: 1,
+      borderRadius: 2,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: '#1a1a2e' }, ticks: { callback: v => v + 'B' }, min: 0, max: 10 },
+      x: { grid: { display: false }, ticks: { maxRotation: 30, minRotation: 30 } }
+    }
+  }
+});
+
+// Nav active state
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('.nav a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+
+</script>
+</body>
+</html>
